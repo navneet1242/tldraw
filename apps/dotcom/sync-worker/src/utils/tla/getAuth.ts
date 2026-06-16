@@ -3,6 +3,7 @@ import { can } from '@tldraw/dotcom-shared'
 import { IRequest, StatusError } from 'itty-router'
 import { createPostgresConnectionPool } from '../../postgres'
 import { Environment } from '../../types'
+import { getAppOrigin } from '../getAppOrigin'
 import { getRole } from './getRole'
 
 export async function requireAuth(request: IRequest, env: Environment): Promise<SignedInAuth> {
@@ -27,11 +28,10 @@ function getAuthorizedParties(env: Environment): string[] {
 	if (env.TLDRAW_ENV !== 'production') {
 		parties.push('http://localhost:3000')
 	}
-	// For preview envs, add the preview domain
-	// WORKER_NAME is like "pr-7731-tldraw-multiplayer"
+	// For preview envs, add the preview domain (derived from WORKER_NAME, e.g.
+	// "pr-7731-tldraw-multiplayer" → "pr-7731-preview-deploy.tldraw.com").
 	if (env.TLDRAW_ENV === 'preview' && env.WORKER_NAME) {
-		const previewId = env.WORKER_NAME.replace(/-tldraw-multiplayer$/, '')
-		parties.push(`https://${previewId}-preview-deploy.tldraw.com`)
+		parties.push(getAppOrigin(env))
 	}
 	return parties
 }
