@@ -74,6 +74,47 @@ const snapshots: Snapshots = {
 			),
 			'rich text': <TL.geo dash="solid" richText={richText} align="start" w={300} h={300} />,
 		},
+		// RTL text alignment on export (#7720). `start` must flush the lines right and `end` left
+		// for RTL — matching the canvas — instead of the reversed physical mapping that used to ship.
+		// The LTR pair is the mirror-image control.
+		'text alignment': {
+			'rtl start': (
+				<TL.text
+					richText={toRichText('مرحباً بكم في تطبيق تلدرو\nسطر قصير')}
+					font="draw"
+					size="l"
+					textAlign="start"
+					color="black"
+				/>
+			),
+			'rtl end': (
+				<TL.text
+					richText={toRichText('مرحباً بكم في تطبيق تلدرو\nسطر قصير')}
+					font="draw"
+					size="l"
+					textAlign="end"
+					color="black"
+				/>
+			),
+			'ltr start': (
+				<TL.text
+					richText={toRichText('The quick brown fox\nshort')}
+					font="draw"
+					size="l"
+					textAlign="start"
+					color="black"
+				/>
+			),
+			'ltr end': (
+				<TL.text
+					richText={toRichText('The quick brown fox\nshort')}
+					font="draw"
+					size="l"
+					textAlign="end"
+					color="black"
+				/>
+			),
+		},
 	},
 	Fills: Object.fromEntries(
 		DefaultFillStyle.values.map((fill) => [
