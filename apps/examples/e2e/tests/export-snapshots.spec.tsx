@@ -74,6 +74,33 @@ const snapshots: Snapshots = {
 			),
 			'rich text': <TL.geo dash="solid" richText={richText} align="start" w={300} h={300} />,
 		},
+		// Autosize text shapes whose box hugs the glyphs — these exercise the cursive/RTL ink-bounds
+		// fix, so the export must enclose the trailing strokes instead of clipping them (#8802). The
+		// start/end pair also shows RTL alignment is preserved on export (#7720).
+		'text shape': {
+			arabic: (
+				<TL.text richText={toRichText('مرحباً بكم في تلدرو')} font="draw" size="xl" color="black" />
+			),
+			hebrew: <TL.text richText={toRichText('שלום עולם')} font="draw" size="xl" color="black" />,
+			'rtl align start': (
+				<TL.text
+					richText={toRichText('مرحباً بكم\nسطر قصير')}
+					font="draw"
+					size="l"
+					textAlign="start"
+					color="black"
+				/>
+			),
+			'rtl align end': (
+				<TL.text
+					richText={toRichText('مرحباً بكم\nسطر قصير')}
+					font="draw"
+					size="l"
+					textAlign="end"
+					color="black"
+				/>
+			),
+		},
 	},
 	Fills: Object.fromEntries(
 		DefaultFillStyle.values.map((fill) => [
