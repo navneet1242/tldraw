@@ -189,6 +189,7 @@
 .tl-analytics-dialog__title {
 	font-weight: 500;
 	font-size: 12px;
+	letter-spacing: normal;
 	color: var(--tl-analytics-text);
 	margin: 0;
 }
