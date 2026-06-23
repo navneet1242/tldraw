@@ -467,7 +467,9 @@
 	flex-direction: row;
 	align-items: center;
 	gap: var(--tl-space-2);
-	color: var(--tl-color-text-3);
+	/* text-3 alone is too low-contrast on the darkest theme sidebars (e.g. GitHub,
+	   One Dark, Flexoki); blend toward the primary text color to lift the floor. */
+	color: color-mix(in srgb, var(--tl-color-text-3) 60%, var(--tl-color-text));
 }
 
 .sidebar[data-workspaces='true'] .sidebarFileSectionTitle {
